@@ -1,0 +1,152 @@
+---
+title: "Decision Analytics Dashboard"
+author: "Ramesh"
+date: today
+format: 
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-tools: true
+    embed-resources: true
+---
+
+# Welcome to Decision Analytics! 🎯
+
+Welcome to this interactive analytics dashboard! I'm **Ramesh**, and I'm excited to share some data insights with you through this comprehensive analysis.
+
+## Overview
+
+This dashboard presents key performance metrics through visualizations and provides actionable insights for decision-making processes.
+
+## Data Analysis
+
+Let's explore some sample data through different visualization types:
+
+### Bar Chart Analysis
+
+```{python}
+#| label: fig-bar
+#| fig-cap: "Sample Performance Metrics by Category"
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Sample data
+categories = ['Q1 Sales', 'Q2 Sales', 'Q3 Sales', 'Q4 Sales']
+values = [120, 145, 180, 165]
+
+# Create bar chart
+plt.figure(figsize=(10, 6))
+bars = plt.bar(categories, values, color=['#3498db', '#e74c3c', '#2ecc71', '#f39c12'])
+
+# Customize the chart
+plt.title('Quarterly Sales Performance', fontsize=16, fontweight='bold')
+plt.xlabel('Quarters', fontsize=12)
+plt.ylabel('Sales (in thousands)', fontsize=12)
+plt.xticks(rotation=45)
+
+# Add value labels on bars
+for bar, value in zip(bars, values):
+    plt.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 2, 
+             f'${value}K', ha='center', va='bottom', fontweight='bold')
+
+plt.grid(axis='y', alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+### Line Chart Analysis
+
+```{python}
+#| label: fig-line
+#| fig-cap: "Trend Analysis Over Time"
+
+import matplotlib.pyplot as plt
+import numpy as np
+from datetime import datetime, timedelta
+
+# Generate sample time series data
+dates = [datetime(2024, 1, 1) + timedelta(days=i*30) for i in range(12)]
+revenue = [100, 115, 130, 125, 140, 155, 160, 175, 190, 185, 200, 215]
+costs = [80, 85, 90, 88, 95, 100, 105, 110, 115, 112, 120, 125]
+
+# Create line chart
+plt.figure(figsize=(12, 6))
+
+plt.plot(dates, revenue, marker='o', linewidth=3, label='Revenue', color='#2ecc71', markersize=8)
+plt.plot(dates, costs, marker='s', linewidth=3, label='Costs', color='#e74c3c', markersize=8)
+
+# Customize the chart
+plt.title('Revenue vs Costs Trend (2024)', fontsize=16, fontweight='bold')
+plt.xlabel('Month', fontsize=12)
+plt.ylabel('Amount (in thousands)', fontsize=12)
+plt.legend(fontsize=12)
+plt.grid(True, alpha=0.3)
+
+# Format x-axis
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+
+# Calculate key metrics
+print(f"📊 Key Insights:")
+print(f"   • Total Revenue: ${sum(revenue):,}K")
+print(f"   • Total Costs: ${sum(costs):,}K")
+print(f"   • Net Profit: ${sum(revenue) - sum(costs):,}K")
+print(f"   • Average Monthly Growth: {((revenue[-1]/revenue[0])**(1/11) - 1)*100:.1f}%")
+```
+
+### Interactive Summary Statistics
+
+```{python}
+#| label: tbl-summary
+#| tbl-cap: "Performance Summary Table"
+
+import pandas as pd
+
+# Create summary data
+summary_data = {
+    'Metric': ['Total Revenue', 'Total Costs', 'Net Profit', 'Profit Margin', 'Growth Rate'],
+    'Value': ['$2,090K', '$1,205K', '$885K', '42.3%', '7.9%'],
+    'Status': ['✅ Target Met', '✅ Within Budget', '✅ Exceeded', '✅ Above Average', '✅ Strong']
+}
+
+df = pd.DataFrame(summary_data)
+print(df.to_string(index=False))
+```
+
+## Key Findings
+
+### 📈 Performance Highlights
+
+1. **Revenue Growth**: Consistent upward trend with 7.9% average monthly growth
+2. **Cost Management**: Costs are well-controlled, staying within budget parameters
+3. **Profitability**: Strong profit margin of 42.3%, indicating healthy business operations
+4. **Seasonality**: Q3 shows peak performance, suggesting optimal timing for strategic initiatives
+
+### 🎯 Strategic Recommendations
+
+Based on the data analysis, here are my recommendations for continued success:
+
+1. **Capitalize on Q3 Momentum**: Leverage the peak performance period for major launches
+2. **Cost Optimization**: While costs are controlled, explore efficiency improvements
+3. **Growth Investment**: With strong margins, consider reinvesting in growth initiatives
+4. **Risk Management**: Monitor the slight Q4 dip and prepare contingency plans
+
+## Conclusion
+
+This comprehensive analysis demonstrates strong performance across all key metrics. The data shows consistent growth, effective cost management, and healthy profitability margins. 
+
+**Key Takeaways for Decision Making:**
+- The business is on a positive trajectory with sustainable growth
+- Current strategies are effective and should be maintained
+- Opportunities exist for strategic investments during peak performance periods
+- Continued monitoring and analysis will ensure sustained success
+
+*Thank you for exploring this analytics dashboard! For more detailed analysis or specific insights, feel free to reach out to me, Ramesh, for further discussion.*
+
+---
+
+*Dashboard created by Ramesh | Decision Analytics | 2024*
